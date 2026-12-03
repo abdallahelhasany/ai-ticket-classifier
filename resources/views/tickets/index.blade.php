@@ -26,7 +26,7 @@
                 @endforeach
             </select>
         </div>
-        <div style="flex:0"><button class="btn btn-secondary" type="submit">Filter</button></div>
+        <div class="filter-submit"><button class="btn btn-secondary" type="submit">Filter</button></div>
     </div>
 </form>
 
