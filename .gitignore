@@ -31,3 +31,4 @@ Thumbs.db
 /storage/logs/*.log
 .vercel
 .env.*
+.env*
