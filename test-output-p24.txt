@@ -1,0 +1,103 @@
+
+   PASS  Tests\Unit\AccuracyReportTest
+  ✓ an empty report has no accuracy instead of dividing by zero          0.40s  
+  ✓ accuracy counts a ticket wrong if any field was corrected            0.31s  
+  ✓ daily and cumulative figures follow review dates                     0.28s  
+  ✓ unreviewed tickets are not counted                                   0.27s  
+  ✓ per category corrections count both directions                       0.29s  
+  ✓ top learned terms are ranked per category                            0.28s  
+
+   PASS  Tests\Unit\CorrectionLearnerTest
+  ✓ a correction changes how a similar ticket is classified              0.29s  
+  ✓ the correction adds the configured weight for each distinct term     0.27s  
+  ✓ the same correction twice does not double count                      0.27s  
+  ✓ changing a correction removes the old learning and applies the new   0.28s  
+  ✓ returning to the prediction undoes the correction completely         0.31s  
+  ✓ confirming a prediction teaches nothing but marks the ticket review… 0.27s  
+  ✓ each field is learned separately                                     0.28s  
+  ✓ the original prediction is kept after a correction                   0.28s  
+  ✓ the local model prefers learning over seed data only when evidence…  0.28s  
+
+   PASS  Tests\Unit\HttpClassifierTest
+  ✓ it posts the ticket to the configured endpoint and parses the answe… 0.29s  
+  ✓ confidence is clamped to the valid range                             0.27s  
+  ✓ an unknown label is rejected not stored                              0.27s  
+  ✓ invalid json content is an error                                     0.27s  
+  ✓ a missing dimension is an error                                      0.27s  
+  ✓ http failure is an error                                             0.27s  
+  ✓ it refuses to run without an api key and makes no request            0.27s  
+  ✓ the driver setting selects the implementation                        0.27s  
+  ✓ rules still win over the http classifier                             0.27s  
+
+   PASS  Tests\Unit\LocalClassifierTest
+  ✓ billing flavoured ticket lands in billing with high confidence       0.27s  
+  ✓ shipping and technical tickets land in their categories              0.28s  
+  ✓ urgent wording raises priority                                       0.35s  
+  ✓ text with no known words has low confidence everywhere               0.29s  
+  ✓ confidence is always between zero and one                            0.29s  
+  ✓ alternatives are sorted and the winner is first                      0.28s  
+  ✓ explanation only names terms that exist in the ticket                0.28s  
+  ✓ classification is deterministic                                      0.29s  
+  ✓ an untrained model refuses instead of guessing                       0.28s  
+
+   PASS  Tests\Unit\RuleEngineTest
+  ✓ a rule beats the learned model                                       0.32s  
+  ✓ a rule only replaces the fields it forces                            0.28s  
+  ✓ keyword matches whole words with common endings only                 0.28s  
+  ✓ lower position wins a conflict per field                             0.28s  
+  ✓ inactive rules are ignored                                           0.30s  
+  ✓ regex rules match and hits are counted once per classification       0.29s  
+  ✓ rule decided fields never trigger review                             0.27s  
+
+   PASS  Tests\Unit\TokenizerTest
+  ✓ it lowercases drops stop words numbers and short words               0.28s  
+  ✓ plurals fold to one term without damaging words that end in s        0.32s  
+  ✓ counts keep repeats                                                  0.30s  
+
+   PASS  Tests\Feature\AuthTest
+  ✓ guests are sent to the login page                                    0.32s  
+  ✓ a user can sign in and out                                           0.29s  
+  ✓ wrong credentials are rejected                                       0.48s  
+
+   PASS  Tests\Feature\BulkClassifyTest
+  ✓ pasted lines become one classified ticket each                       0.31s  
+  ✓ a csv with a header uses subject body and requester                  0.30s  
+  ✓ a csv without a header uses the first column and a bom is ignored    0.29s  
+  ✓ csv rows without text are reported and skipped                       0.28s  
+  ✓ empty input is a validation error                                    0.28s  
+  ✓ a run over the limit is refused and creates nothing                  0.28s  
+  ✓ bulk marks low confidence rows for review                            0.29s  
+  ✓ a failing classifier is reported per row                             0.28s  
+
+   PASS  Tests\Feature\CommandAndSeedTest
+  ✓ the seed command rebuilds the model                                  0.55s  
+  ✓ the seed command refuses to discard corrections without force        0.55s  
+  ✓ the demo seeder builds a real learning history                       0.75s  
+
+   PASS  Tests\Feature\LearningPageTest
+  ✓ the empty state is honest                                            0.28s  
+  ✓ it shows accuracy corrections and learned terms                      0.29s  
+
+   PASS  Tests\Feature\RuleManagementTest
+  ✓ only admins can see or change rules                                  0.29s  
+  ✓ an admin can create update and delete a rule                         0.28s  
+  ✓ a rule must force something and use real labels                      0.28s  
+  ✓ an invalid regex is rejected                                         0.28s  
+  ✓ a new rule changes the next classification                           0.28s  
+
+   PASS  Tests\Feature\TicketFlowTest
+  ✓ a confident ticket is classified and routed to a team                0.28s  
+  ✓ an ambiguous ticket is marked needs review and not routed            0.28s  
+  ✓ the ticket page shows the explanation and the review reasons         0.29s  
+  ✓ submitting validates the input                                       0.28s  
+  ✓ viewers can read but not create or review                            0.29s  
+  ✓ an agent can correct a ticket and the model learns                   0.29s  
+  ✓ submitting the same review twice is idempotent                       0.29s  
+  ✓ review rejects labels that do not exist                              0.28s  
+  ✓ the ticket list filters by status and category                       0.29s  
+  ✓ a failing http classifier shows an error and stores nothing          0.28s  
+  ✓ unknown pages render the themed 404                                  0.28s  
+
+  Tests:    75 passed (349 assertions)
+  Duration: 22.74s
+
