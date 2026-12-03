@@ -3,7 +3,11 @@
     "name": "abdallahelhasany/ai-ticket-classifier",
     "type": "project",
     "description": "Automatic ticket classification with confidence, review queue and learning from corrections.",
-    "keywords": ["laravel", "classification", "support"],
+    "keywords": [
+        "laravel",
+        "classification",
+        "support"
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.3",
@@ -32,6 +36,9 @@
         }
     },
     "scripts": {
+        "vercel": [
+            "@composer install --no-interaction --ignore-platform-reqs --no-progress --no-scripts"
+        ],
         "setup": [
             "composer install",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
